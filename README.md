@@ -153,3 +153,7 @@ cada etapa do documento → branch estão em
 segurança e etapas. Ele é interno: os termos técnicos de lá (varredura, MFT,
 plano, token, helper) não aparecem na tela do usuário. Onde a implementação
 divergir do plano, o documento é atualizado — e não o contrário.
+
+## Documentação e coordenação
+
+A [documentação do Guilume no Notion](https://app.notion.com/p/Projeto-Guilume-Gerenciador-de-Arquivos-Inteligente-439de1861f058173b5b5eb906dcc94d7) reúne informações do projeto e a [coordenação do trabalho](https://app.notion.com/p/Coordena-o-Guilume-439de1861f05817d92f1e07c98dc8b53). O acesso depende das permissões no Notion.
