@@ -4,6 +4,7 @@ import { Icon, type IconName } from "../components/Icons";
 import { useStore } from "../lib/store";
 import { volumes } from "../data/mock";
 import { formatBytes, formatDate } from "../lib/format";
+import { ArvoreDoDisco } from "../components/ArvoreDoDisco";
 
 const kindIcon = (kind: string): IconName =>
   kind.includes("SSD") ? "zap" : kind.includes("HD") ? "hard-drive" : kind.includes("Pendrive") ? "drive" : "cloud";
@@ -119,6 +120,10 @@ export function Espacos() {
         })}
       </div>
 
+      {/* A árvore do disco de verdade. Fica antes dos detalhes porque é a
+          pergunta que a pessoa faz primeiro: "o que está ocupando espaço?". */}
+      <ArvoreDoDisco />
+
       <div className="grid grid--2">
         <Card>
           <CardHead
@@ -148,7 +153,7 @@ export function Espacos() {
                   <Alert tone="info" icon="lock">
                     <b>Algumas pastas são só para ver.</b>
                     <p>
-                      Pastas do sistema, a raiz do disco e a pasta do próprio DiskMind aparecem na lista,
+                      Pastas do sistema, a raiz do disco e a pasta do próprio Guilume aparecem na lista,
                       mas nunca entram em uma organização.
                     </p>
                   </Alert>
@@ -176,7 +181,7 @@ export function Espacos() {
               },
               {
                 t: "Pastas sem permissão são puladas",
-                d: "Nada quebra: o DiskMind anota e segue em frente.",
+                d: "Nada quebra: o Guilume anota e segue em frente.",
                 icon: "ban" as IconName,
                 tone: "warn" as const,
               },

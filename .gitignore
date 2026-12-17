@@ -26,8 +26,20 @@ desktop.ini
 !.vscode/extensions.json
 .idea/
 
-# dados locais do DiskMind durante o desenvolvimento
+# dados locais do Guilume durante o desenvolvimento
 *.db
 *.db-journal
 *.db-wal
-diskmind-data/
+guilume-data/
+
+# Rust
+**/*.rs.bk
+
+# retrato do disco: é dado da máquina de quem roda, não do projeto.
+# `guilume retrato C:` recria. O `exemplo` abaixo é o que o teste usa.
+apps/prototype/public/retrato-*.json
+!apps/prototype/public/retrato-exemplo.json
+
+# Bytecode do Python: gerado ao rodar os utilitarios de tools/.
+__pycache__/
+*.pyc

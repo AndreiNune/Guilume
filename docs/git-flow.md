@@ -17,7 +17,7 @@ direto para `main`.
 
 `main` é sempre uma versão que existe de fato, com tag
 (`v0.1.0-alpha.1`, `v0.2.0-alpha.2`…). `develop` é o estado do próximo
-marco. O repositório do DiskMind nasce com as duas.
+marco. O repositório do Guilume nasce com as duas.
 
 ## 2. Branches de apoio
 
@@ -110,7 +110,7 @@ docs(git-flow): documenta branches e regras de release
 | Etapa (§11) | Marco | Features | Branch de release |
 | --- | --- | --- | --- |
 | 1 | estrutura, volumes, banco | `dm-core-tipos`, `dm-store-migracoes`, `dm-platform-volumes` | `release/0.1.0-alpha` |
-| 2 | varredura, árvore, busca | `dm-scanner-paralelo`, `dm-scanner-incremental`, `dm-cli-busca` | `release/0.1.0-alpha` |
+| 2 | leitura dos discos, árvore, busca | `gl-scanner-leitura`, `gl-cli-busca` (feito); `gl-scanner-incremental` (Etapa 4) | `release/0.1.0-alpha` |
 | 3 | categorização | `dm-categorize-regras`, `dm-cli-categorias` | `release/0.1.0-alpha` (Alpha 0.1, só CLI) |
 | 4 | daemon, API, MCP, esqueleto do helper | `dm-api-jsonrpc`, `dm-daemon-pipe`, `dm-helper-consentimento` | `release/0.2.0-alpha` |
 | **5** | **GUI: árvore, mapa de blocos, filtros, tarefas, cartão de consentimento** | **`ui-shell-navegacao`**, **`ui-explorador-previa`**, `ui-descartaveis-planos`, `ui-cartao-consentimento` | **`release/0.3.0-alpha`** |
@@ -127,7 +127,7 @@ docs(git-flow): documenta branches e regras de release
 * o sistema de design com as duas versões (clara e escura);
 * a prévia de arquivo, que é a base de `ui-explorador-previa` e
   `ui-descartaveis-planos`;
-* o esqueleto do tema em egui (`crates/dm-theme`, `crates/dm-gui`).
+* o esqueleto do tema em egui (`crates/gl-theme`, `crates/gl-gui`).
 
 `feature/ui-aparencia-modular` entrega:
 
@@ -158,8 +158,13 @@ GIA/
 │       │   └── lib/            # store, formatação
 │       └── public/samples/     # miniaturas de exemplo (SVG)
 ├── crates/
-│   ├── dm-theme/               # tokens e temas claro/escuro para egui
-│   └── dm-gui/                 # binário diskmind-gui (shell de navegação)
+│   ├── gl-core/                # tipos e regras (sem Windows, sem banco, sem tela)
+│   ├── gl-platform/            # discos, pastas protegidas, caminhos do Windows
+│   ├── gl-store/               # banco SQLite + migrações
+│   ├── gl-scanner/             # leitura dos discos e gravação em lote
+│   ├── gl-cli/                 # binário guilume (volumes, diagnosticar, assuntos)
+│   ├── gl-theme/               # tokens e temas claro/escuro para egui
+│   └── gl-gui/                 # binário guilume-gui (shell de navegação)
 └── docs/
     ├── git-flow.md             # este documento
     ├── interface.md            # arquitetura da interface e rotas
@@ -178,7 +183,7 @@ ordem do documento, cada um pela sua feature branch.
 - [ ] Testes automáticos passando; teste novo para comportamento novo.
 - [ ] `cargo fmt --check` e `cargo clippy -- -D warnings` limpos.
 - [ ] Se mexeu em token de design, atualizou **os dois** lados
-      (`appearance.tsx`/`custom.rs` e `dm-theme`).
+      (`appearance.tsx`/`custom.rs` e `gl-theme`).
 - [ ] `npm run build && npm run smoke` passa (10 telas, nenhum termo interno).
 - [ ] Nenhum termo técnico novo apareceu na tela (ver `docs/guia.md`, item 3).
 - [ ] Se mexeu em fluxo destrutivo, o PR descreve como o token de

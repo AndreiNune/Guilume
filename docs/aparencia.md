@@ -9,7 +9,7 @@ casa** como ponto de partida, e o usuário troca tudo o que é dele:
 * modo claro / escuro, com uma cor guardada para cada modo.
 
 Protótipo: `apps/prototype/src/lib/appearance.tsx` + `src/theme/color.ts`.
-Rust: `crates/dm-theme/src/custom.rs`.
+Rust: `crates/gl-theme/src/custom.rs`.
 
 ---
 
@@ -27,7 +27,7 @@ O usuário escolhe **uma** cor. O resto é derivado:
 | contornos, trilhos, hovers | mistura da cor com a superfície |
 
 Consequência prática: um amarelo claríssimo no modo claro não deixa o texto
-ilegível — o DiskMind escurece o tom de ação e mantém o resto do texto com
+ilegível — o Guilume escurece o tom de ação e mantém o resto do texto com
 luminosidade própria. Um rosa no modo escuro não vira fundo: o fundo continua
 quase preto, e o rosa aparece onde precisa aparecer.
 
@@ -35,7 +35,7 @@ Isso está testado nas duas pontas:
 
 * `apps/prototype` — a paleta é aplicada como variáveis CSS na hora, então a
   prévia é o próprio resultado;
-* `cargo test -p dm-theme` — `qualquer_cor_resulta_em_acao_legivel_nos_dois_modos`,
+* `cargo test -p gl-theme` — `qualquer_cor_resulta_em_acao_legivel_nos_dois_modos`,
   `texto_em_cima_da_acao_fica_legivel`, `texto_principal_sempre_contrasta_com_o_fundo`.
 
 ## 2. O que o usuário controla
@@ -78,9 +78,9 @@ Regras:
 
 | Linguagem | Onde | Chave |
 | --- | --- | --- |
-| protótipo web | `localStorage` | `diskmind.appearance.v1` |
+| protótipo web | `localStorage` | `guilume.appearance.v1` |
 | egui | `eframe` storage (a implementar) | a mesma chave |
-| modo (compatibilidade) | `localStorage` | `diskmind.theme` |
+| modo (compatibilidade) | `localStorage` | `guilume.theme` |
 
 O formato é o mesmo nos dois lados:
 
@@ -99,7 +99,7 @@ O formato é o mesmo nos dois lados:
 O menu é montado a partir de `src/data/modules.ts`. Cada módulo tem rótulo,
 ícone, resumo e `available`. Guia e Configurações são fixos — são a saída de
 emergência quando o usuário esconde o resto. O estado fica em
-`diskmind.modules.v1`.
+`guilume.modules.v1`.
 
 ## 6. Linguagem: o que não aparece na tela
 
@@ -122,7 +122,7 @@ telas e falha se encontrar qualquer termo da lista interna.
 
 ## 7. Telas menores
 
-A janela do DiskMind é redimensionável. Abaixo de 1120 px a sidebar encolhe,
+A janela do Guilume é redimensionável. Abaixo de 1120 px a sidebar encolhe,
 as grades viram uma coluna e a prévia ocupa a janela inteira. Quem prefere
 menos movimento no sistema (`prefers-reduced-motion`) tem as animações
 desligadas sem precisar configurar nada. Regras em

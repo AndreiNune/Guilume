@@ -1,7 +1,7 @@
-# Arquitetura da interface do DiskMind
+# Arquitetura da interface do Guilume
 
-Protótipo navegável em `apps/prototype` e esqueleto em Rust (`crates/dm-theme`,
-`crates/dm-gui`). A interface é **um cliente do daemon** — ela nunca acessa o
+Protótipo navegável em `apps/prototype` e esqueleto em Rust (`crates/gl-theme`,
+`crates/gl-gui`). A interface é **um cliente do daemon** — ela nunca acessa o
 banco nem o disco diretamente (§4 do Documento de Projeto).
 
 ---
@@ -107,7 +107,7 @@ arquivo vai**.
   conteúdo para a rede.
 * **Gerada sob demanda**, na primeira abertura — não atrasa a varredura
   (configurável em Configurações → Prévia de arquivos).
-* **Cache em disco** dentro da pasta do DiskMind; limpar o cache é seguro.
+* **Cache em disco** dentro da pasta do Guilume; limpar o cache é seguro.
 * **Miniaturas nas tabelas** (30 px) e nos cartões da grade, sempre clicáveis.
 * **`Apagar…` e `Mover…` abrem o fluxo de plano**; nunca executam.
 * **Protegido ou em uso → botões desabilitados** com o motivo visível.
@@ -124,7 +124,7 @@ O protótipo usa dois contextos:
 No store:
 
 * `visibleModules` — quais partes aparecem no menu, em
-  `localStorage["diskmind.modules.v1"]`;
+  `localStorage["guilume.modules.v1"]`;
 * `route`, `preview`, `selected`, `plans`, `toasts`, `deferred`;
 * dados de exemplo tipados em `src/data/mock.ts`, com o mesmo formato que a
   API JSON-RPC do daemon deve devolver.
@@ -139,7 +139,7 @@ empurrando atualizações para as telas.
 * `Esc` fecha a prévia e os diálogos; `Enter` confirma no campo de token.
 * Alvos de clique com no mínimo 26 px de altura; tabelas com linhas de 36 px.
 * Contraste: texto principal acima de 7:1, metadados acima de 4,5:1 (testado
-  em `crates/dm-theme`, testes `texto_principal_tem_contraste_alto…`).
+  em `crates/gl-theme`, testes `texto_principal_tem_contraste_alto…`).
 * `prefers-reduced-motion` desliga transições (Configurações → Aparência).
 * Textos em português do Brasil, com vocabulário do glossário do documento.
 
@@ -150,5 +150,5 @@ empurrando atualizações para as telas.
 3. Cartão de consentimento como componente de primeira classe, com estados
    *autorizar nesta sessão / só desta vez / agora não* vindos do daemon.
 4. Fila de tarefas com pausa, retomada e cancelamento reais.
-5. Tradução de cada componente para `crates/dm-gui`, comparando lado a lado
+5. Tradução de cada componente para `crates/gl-gui`, comparando lado a lado
    com o protótipo.

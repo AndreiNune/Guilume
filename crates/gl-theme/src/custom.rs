@@ -58,7 +58,7 @@ impl Accent {
 }
 
 impl Default for Accent {
-    /// Azul-céu padrão do DiskMind.
+    /// Azul-céu padrão do Guilume.
     fn default() -> Self {
         Self::from_hex(0x14_79_C9)
     }
@@ -231,8 +231,11 @@ pub fn tokens_from_accent(is_dark: bool, accent: Accent, look: Look) -> Tokens {
         primary_soft: Hsl { h: a.h, s: if is_dark { 34.0 } else { 78.0 }, l: if is_dark { 15.0 } else { 95.5 } }.to_color(),
         primary_border: Hsl { h: a.h, s: if is_dark { 40.0 } else { 62.0 }, l: if is_dark { 30.0 } else { 82.0 } }.to_color(),
         ok: if is_dark { Color32::from_rgb(0x52, 0xc9, 0x9a) } else { ensure_contrast(Color32::from_rgb(0x12, 0x80, 0x5c), surface, 4.6) },
+        ok_soft: Hsl { h: 160.0, s: if is_dark { 26.0 } else { 58.0 }, l: if is_dark { 14.0 } else { 93.5 } }.to_color(),
         warn: if is_dark { Color32::from_rgb(0xf0, 0xc0, 0x4b) } else { ensure_contrast(Color32::from_rgb(0x9a, 0x62, 0x06), surface, 4.6) },
+        warn_soft: Hsl { h: 42.0, s: if is_dark { 30.0 } else { 76.0 }, l: if is_dark { 14.0 } else { 94.0 } }.to_color(),
         danger: if is_dark { Color32::from_rgb(0xf0, 0x83, 0x7a) } else { ensure_contrast(Color32::from_rgb(0xc3, 0x3a, 0x3a), surface, 4.6) },
+        danger_soft: Hsl { h: 4.0, s: if is_dark { 30.0 } else { 70.0 }, l: if is_dark { 15.0 } else { 95.0 } }.to_color(),
         info: primary,
         hover_bg: Hsl { h: a.h, s: if is_dark { 12.0 } else { 38.0 }, l: bg_l + if is_dark { 5.0 } else { 2.0 } }.to_color(),
         active_bg: Hsl { h: a.h, s: if is_dark { 16.0 } else { 44.0 }, l: bg_l + if is_dark { 8.0 } else { 0.5 } }.to_color(),
@@ -263,7 +266,7 @@ pub fn category_pair(tokens: &Tokens, color: Color32) -> (Color32, Color32) {
 impl Tokens {
     /// Atalho para o raio de canto efetivo do `Look` do usuário.
     pub fn radius_with(&self, look: Look, _role: RadiusRole) -> egui::Rounding {
-        egui::Rounding::same(look.radius_px() as u8)
+        egui::Rounding::same(look.radius_px())
     }
 
     /// Escala de texto padrão, respeitando o tamanho escolhido.
@@ -329,16 +332,9 @@ mod tests {
     #[test]
     fn cores_dos_assuntos_aceitam_tons_claros() {
         let t = tokens_from_accent(false, Accent::from_hex(0x14_79_C9), Look::default());
-        let (_, texto) = category_pair(&t, Color32::from_hex_for_tests(0xF7_F9_7E));
+        // Amarelo bem claro: se o par de cores não ajustasse o texto, sumiria.
+        let amarelo_claro = Accent::from_hex(0xF7_F9_7E).color();
+        let (_, texto) = category_pair(&t, amarelo_claro);
         assert!(contrast(texto, t.surface) >= 4.5);
-    }
-
-    trait HexForTests {
-        fn from_hex_for_tests(hex: u32) -> Color32;
-    }
-    impl HexForTests for Color32 {
-        fn from_hex_for_tests(hex: u32) -> Color32 {
-            Accent::from_hex(hex).color()
-        }
     }
 }
